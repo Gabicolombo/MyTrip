@@ -2,6 +2,7 @@ import { Column, Entity, PrimaryGeneratedColumn, OneToMany } from 'typeorm';
 import { TripDestination } from './trips-destinations.entity';
 import { TripParticipant } from './trips-participants.entity';
 import { Transports } from './transports.entity';
+import { Hotels } from './hotels.entity';
 
 @Entity()
 export class Trips {
@@ -40,6 +41,11 @@ export class Trips {
     cascade: true,
   })
   transports!: Transports[];
+
+  @OneToMany(() => Hotels, (hotel) => hotel.trip, {
+    cascade: true,
+  })
+  hotels!: Hotels[];
 
   @Column({ nullable: true })
   imageUrl?: string;
