@@ -8,6 +8,7 @@ import {
 } from 'typeorm';
 import { Trips } from './trips.entity';
 import { ItineraryEntity } from './itinerary.entity';
+import { Hotels } from './hotels.entity';
 
 @Entity('trip_destinations')
 export class TripDestination {
@@ -34,4 +35,7 @@ export class TripDestination {
     cascade: true,
   })
   itineraries!: ItineraryEntity[];
+
+  @OneToMany(() => Hotels, (hotel) => hotel.tripDestination)
+  hotels!: Hotels[];
 }
