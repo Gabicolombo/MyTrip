@@ -294,9 +294,7 @@ export class ItineraryService {
           'User does not have permission to delete itinerary',
         );
       }
-      return await this.itineraryRepository.getByTripDestinationId(
-        tripDestinationId,
-      );
+      return tripDestination;
     } catch (err) {
       throw new InternalServerErrorException(
         `Error fetching itinerary: ${err instanceof Error ? err.message : String(err)}`,
